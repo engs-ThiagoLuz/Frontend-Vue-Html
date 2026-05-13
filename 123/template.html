@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Vue.js</title>
+</head>
+<body>
+    
+    <div id="app">
+        <button @click="mudarTexto">Alterar</button>
+        <p> {{ mensagem }} </p>
+
+        <componente></componente>
+        <componente></componente>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+
+        const { createApp, ref } = Vue;
+
+        const app = createApp({
+            setup(){
+                const mensagem = ref("Hello doctor")
+
+                return{mensagem}
+            },
+                methods: {
+                    mudarTexto(){
+                        this.mensagem = "Alterado"
+                    }
+                }
+            })
+        
+
+        app.component('componente', {
+            template: `
+            <div>
+                <h3> {{ titulo }}</h3>
+                <button @click="contador++">Cliques: {{ contador }} </button>
+            </div>
+            `,
+            data(){
+                return{
+                    titulo: "Contador template",
+                    contador: 0
+                }
+            }
+            })
+    
+
+        app.mount("#app")
+
+    </script>
+</body>
+</html>
